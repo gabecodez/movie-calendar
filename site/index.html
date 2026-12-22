@@ -29,7 +29,7 @@ dialog{max-height:88dvh}dialog>.row{position:sticky;top:-25px;background:white;p
 <div class="row switch"><div><button id="calendar">Calendar</button> <button id="list">List</button></div><small>Pick a poster for showtimes</small></div><div id="days" aria-label="Release dates"></div>
 <div class="row" id="tools"><summary id="count" aria-live="polite"></summary><input type="search" id="search" placeholder="Search this month" aria-label="Search this month"></div>
 <div id="grid">Loading releases…</div></main>
-<footer>US theatrical dates via <a href="https://www.boxofficemojo.com/calendar/">Box Office Mojo</a> · <span id="stamp"></span> · Dates may change. Showtimes cover Alamo Drafthouse only. ZIP lookup by Zippopotam.us.</footer>
+<footer>US theatrical dates via <a href="https://www.boxofficemojo.com/calendar/">Box Office Mojo</a> · <span id="stamp"></span> · Dates may change. Showtimes from select Penn Cinema and Flagship Cinemas locations in Pennsylvania, plus Alamo Drafthouse. ZIP lookup by Zippopotam.us.</footer>
 <dialog><div class="row"><em>Movie details</em><button aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div><div id="info"></div></dialog>
 <script type="module">
 const $=id=>document.getElementById(id)
@@ -56,7 +56,7 @@ function calendar(key,films){
    button.onclick=()=>details(f)
    img.alt=f.title
    img.onerror=()=>button.textContent=f.title
-   if(f.poster){img.src=f.poster;button.append(img)}else button.textContent=f.title
+   if(f.poster?.startsWith("https://")){img.src=f.poster;button.append(img)}else button.textContent=f.title
    posters.append(button)
   }
   day.append(posters)
@@ -116,7 +116,7 @@ async function start(){
  const card=make('article',''),img=make('img',''),s=make('section',''),button=make('button','Showtimes →')
  img.alt='';img.onclick=()=>details(f);img.style.cursor='pointer'
  img.onerror=()=>img.remove()
- if(f.poster){img.src=f.poster;card.append(img)}
+ if(f.poster?.startsWith("https://")){img.src=f.poster;card.append(img)}
  button.onclick=()=>details(f)
  button.setAttribute('aria-label','Details for '+f.title)
  s.append(make('em',fmt(f.date,{weekday:'short',month:'short',day:'numeric'})),make('h2',f.title),make('p',[f.genres,f.runtime].filter(Boolean).join(' · ')),button)
@@ -130,5 +130,6 @@ async function start(){
 }
 start().catch(e=>{$('grid').textContent='Could not load the calendar. Please reload.';console.error(e)})
 </script></html>
+
 
 

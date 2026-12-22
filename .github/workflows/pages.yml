@@ -29,7 +29,19 @@ jobs:
         if: github.event_name != 'push'
         continue-on-error: true
         run: python locations.py
+      - name: Check Pennsylvania theater schedules
+        continue-on-error: true
+        if: github.event_name != 'push'
+        run: |
+          pip install playwright
+          python -m playwright install chromium --only-shell
+          if curl -fsSL https://gabecodez.github.io/movie-calendar/pa.json -o previous-pa.json; then
+            python -m json.tool previous-pa.json site/pa.json
+          fi
+          python pennsylvania.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site
       - uses: actions/deploy-pages@v4
+
+
