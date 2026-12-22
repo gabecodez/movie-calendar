@@ -1,0 +1,392 @@
+[
+ {
+  "market": "austin",
+  "id": "0008",
+  "name": "Mueller",
+  "latitude": 30.298706,
+  "longitude": -97.704233,
+  "city": "Austin",
+  "state": "TX",
+  "street1": "1911 Aldrich Street, Suite 120"
+ },
+ {
+  "market": "austin",
+  "id": "0006",
+  "name": "Slaughter Lane",
+  "latitude": 30.198783,
+  "longitude": -97.868787,
+  "city": "Austin",
+  "state": "TX",
+  "street1": "5701 W. Slaughter Lane"
+ },
+ {
+  "market": "austin",
+  "id": "0007",
+  "name": "Lakeline",
+  "latitude": 30.475499,
+  "longitude": -97.804188,
+  "city": "Austin",
+  "state": "TX",
+  "street1": "14028 N US Highway 183"
+ },
+ {
+  "market": "austin",
+  "id": "0003",
+  "name": "Village",
+  "latitude": 30.360043,
+  "longitude": -97.734812,
+  "city": "Austin",
+  "state": "TX",
+  "street1": "2700 West Anderson Lane, Suite #701"
+ },
+ {
+  "market": "austin",
+  "id": "0004",
+  "name": "South Lamar",
+  "latitude": 30.2561,
+  "longitude": -97.7635,
+  "city": "Austin",
+  "state": "TX",
+  "street1": "1120 S Lamar Blvd."
+ },
+ {
+  "market": "boston",
+  "id": "2901",
+  "name": "Seaport",
+  "latitude": 42.3528492,
+  "longitude": -71.0471884,
+  "city": "Boston",
+  "state": "MA",
+  "street1": "60 Seaport Blvd."
+ },
+ {
+  "market": "charlottesville",
+  "id": "2401",
+  "name": "Charlottesville",
+  "latitude": 38.012,
+  "longitude": -78.4995,
+  "city": "Charlottesville",
+  "state": "VA",
+  "street1": "375 Merchant Walk Square"
+ },
+ {
+  "market": "chicago",
+  "id": "1801",
+  "name": "Wrigleyville",
+  "latitude": 39.5843,
+  "longitude": -105.0264,
+  "city": "Chicago",
+  "state": "IL",
+  "street1": "3519 N Clark St."
+ },
+ {
+  "market": "corpus-christi",
+  "id": "2001",
+  "name": "Corpus Christi",
+  "latitude": 27.665,
+  "longitude": -97.3978,
+  "city": "Corpus Christi",
+  "state": "TX",
+  "street1": "7601 S Staples St."
+ },
+ {
+  "market": "dc-metro-area",
+  "id": "1102",
+  "name": "Crystal City",
+  "latitude": 38.8587,
+  "longitude": -77.0493,
+  "city": "Arlington",
+  "state": "VA",
+  "street1": "1660 Crystal Dr."
+ },
+ {
+  "market": "dc-metro-area",
+  "id": "1101",
+  "name": "DC Bryant Street",
+  "latitude": 38.92031,
+  "longitude": -76.99928,
+  "city": "Washington",
+  "state": "DC",
+  "street1": "500 Rhode Island Ave NE"
+ },
+ {
+  "market": "dfw",
+  "id": "0701",
+  "name": "Richardson",
+  "latitude": 32.9493,
+  "longitude": -96.7385,
+  "city": "Richardson",
+  "state": "TX",
+  "street1": "100 South Central Expressway"
+ },
+ {
+  "market": "dfw",
+  "id": "0702",
+  "name": "Cedars",
+  "latitude": 32.7699,
+  "longitude": -96.7995,
+  "city": "Dallas",
+  "state": "TX",
+  "street1": "1005 Botham Jean Blvd"
+ },
+ {
+  "market": "dfw",
+  "id": "0706",
+  "name": "Lake Highlands",
+  "latitude": 32.8675,
+  "longitude": -96.7415,
+  "city": "Dallas",
+  "state": "TX",
+  "street1": "6770 Abrams Rd."
+ },
+ {
+  "market": "dfw",
+  "id": "0707",
+  "name": "Denton",
+  "latitude": 33.225,
+  "longitude": -97.1686,
+  "city": "Denton",
+  "state": "TX",
+  "street1": "3220 Town Center Tr"
+ },
+ {
+  "market": "dfw",
+  "id": "0703",
+  "name": "Las Colinas",
+  "latitude": 32.8748,
+  "longitude": -96.9442,
+  "city": "Irving",
+  "state": "TX",
+  "street1": "320 W Las Colinas Blvd."
+ },
+ {
+  "market": "denver",
+  "id": "0402",
+  "name": "Sloans Lake",
+  "latitude": 39.7409,
+  "longitude": -105.0425,
+  "city": "Denver",
+  "state": "CO",
+  "street1": "4255 W. Colfax Ave."
+ },
+ {
+  "market": "denver",
+  "id": "0403",
+  "name": "Westminster",
+  "latitude": 39.858574,
+  "longitude": -105.062007,
+  "city": "Westminster",
+  "state": "CO",
+  "street1": "8905 Westminster Blvd"
+ },
+ {
+  "market": "denver",
+  "id": "0401",
+  "name": "Littleton",
+  "latitude": 39.5837,
+  "longitude": -105.0249,
+  "city": "Littleton",
+  "state": "CO",
+  "street1": "7301 S Santa Fe Dr."
+ },
+ {
+  "market": "indianapolis",
+  "id": "3101",
+  "name": "Indianapolis",
+  "latitude": 39.8273334497065,
+  "longitude": -86.23949151534,
+  "city": "Indianapolis",
+  "state": "IN",
+  "street1": "3898 Lafayette Road"
+ },
+ {
+  "market": "laredo",
+  "id": "1501",
+  "name": "Laredo",
+  "latitude": 27.6139,
+  "longitude": -99.4711,
+  "city": "Laredo",
+  "state": "TX",
+  "street1": "11210 East Point Dr."
+ },
+ {
+  "market": "los-angeles",
+  "id": "1701",
+  "name": "DTLA",
+  "latitude": 34.0482,
+  "longitude": -118.2588,
+  "city": "Los Angeles",
+  "state": "CA",
+  "street1": "700 W. 7th Street"
+ },
+ {
+  "market": "nyc",
+  "id": "2103",
+  "name": "Lower Manhattan",
+  "latitude": 40.708327,
+  "longitude": -74.008664,
+  "city": "New York",
+  "state": "NY",
+  "street1": "28 Liberty Street, Suite SC301"
+ },
+ {
+  "market": "nyc",
+  "id": "2102",
+  "name": "Staten Island",
+  "latitude": 40.56632694287531,
+  "longitude": -74.10995274442374,
+  "city": "Staten Island",
+  "state": "NY",
+  "street1": "2636 Hylan Blvd, Suite 230"
+ },
+ {
+  "market": "nyc",
+  "id": "2101",
+  "name": "Downtown Brooklyn",
+  "latitude": 40.6907,
+  "longitude": -73.9831,
+  "city": "Brooklyn",
+  "state": "NY",
+  "street1": "445 Albee Square West"
+ },
+ {
+  "market": "northern-virginia",
+  "id": "0501",
+  "name": "Loudoun",
+  "latitude": 39.052,
+  "longitude": -77.4551,
+  "city": "Ashburn",
+  "state": "VA",
+  "street1": "20575 Easthampton Plaza"
+ },
+ {
+  "market": "northern-virginia",
+  "id": "0502",
+  "name": "Woodbridge",
+  "latitude": 38.6273,
+  "longitude": -77.2876,
+  "city": "Woodbridge",
+  "state": "VA",
+  "street1": "15200 Potomac Town Place, Suite 100"
+ },
+ {
+  "market": "omaha",
+  "id": "1601",
+  "name": "La Vista",
+  "latitude": 41.1793,
+  "longitude": -96.1156,
+  "city": "La Vista",
+  "state": "NE",
+  "street1": "12750 Westport Parkway"
+ },
+ {
+  "market": "raleigh",
+  "id": "2201",
+  "name": "Raleigh",
+  "latitude": 35.7785,
+  "longitude": -78.605,
+  "city": "Raleigh",
+  "state": "NC",
+  "street1": "2116-D New Bern Ave."
+ },
+ {
+  "market": "san-antonio",
+  "id": "0202",
+  "name": "Park North",
+  "latitude": 29.5183,
+  "longitude": -98.5029,
+  "city": "San Antonio",
+  "state": "TX",
+  "street1": "618 NW Loop 410"
+ },
+ {
+  "market": "san-antonio",
+  "id": "0203",
+  "name": "Stone Oak",
+  "latitude": 29.6537,
+  "longitude": -98.4471,
+  "city": "San Antonio",
+  "state": "TX",
+  "street1": "22806 US Hwy 281 North"
+ },
+ {
+  "market": "sf",
+  "id": "0802",
+  "name": "Valley Fair",
+  "latitude": 37.323,
+  "longitude": -121.9637,
+  "city": "Santa Clara",
+  "state": "CA",
+  "street1": "2855 Stevens Creek Blvd"
+ },
+ {
+  "market": "sf",
+  "id": "0803",
+  "name": "Mountain View",
+  "latitude": 37.4049,
+  "longitude": -122.112,
+  "city": "Mountain View",
+  "state": "CA",
+  "street1": "2575 California St."
+ },
+ {
+  "market": "sf",
+  "id": "0801",
+  "name": "San Francisco",
+  "latitude": 37.7563,
+  "longitude": -122.4192,
+  "city": "San Francisco",
+  "state": "CA",
+  "street1": "2550 Mission Street"
+ },
+ {
+  "market": "springfield",
+  "id": "2301",
+  "name": "Springfield",
+  "latitude": 37.142,
+  "longitude": -93.2946,
+  "city": "Springfield",
+  "state": "MO",
+  "street1": "4005 South Ave."
+ },
+ {
+  "market": "st-louis",
+  "id": "2601",
+  "name": "Alamo Drafthouse City Foundry",
+  "latitude": 38.633935,
+  "longitude": -90.240263,
+  "city": "St. Louis",
+  "state": "MO",
+  "street1": "3765 Foundry Way"
+ },
+ {
+  "market": "twin-cities",
+  "id": "2501",
+  "name": "Woodbury",
+  "latitude": 44.9472,
+  "longitude": -92.9266,
+  "city": "Woodbury",
+  "state": "MN",
+  "street1": "9060 Hudson Road"
+ },
+ {
+  "market": "winchester",
+  "id": "0301",
+  "name": "Winchester",
+  "latitude": 39.1191,
+  "longitude": -78.1943,
+  "city": "Winchester",
+  "state": "VA",
+  "street1": "181 Kernstown Commons Blvd"
+ },
+ {
+  "market": "yonkers",
+  "id": "0901",
+  "name": "Yonkers",
+  "latitude": 40.982602,
+  "longitude": -73.824461,
+  "city": "Yonkers",
+  "state": "NY",
+  "street1": "2548 Central Park Avenue"
+ }
+]

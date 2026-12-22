@@ -25,6 +25,10 @@ jobs:
           pip install requests beautifulsoup4
           curl -fsSL https://gabecodez.github.io/movie-calendar/releases.json -o previous.json && python -m json.tool previous.json site/releases.json || true
           python refresh.py
+      - name: Update theater locations
+        if: github.event_name != 'push'
+        continue-on-error: true
+        run: python locations.py
       - uses: actions/upload-pages-artifact@v3
         with:
           path: site

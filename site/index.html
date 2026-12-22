@@ -3,38 +3,92 @@
 <title>Opening Soon — US movie release calendar</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#f7f6f1;color:#20201f;font:16px Arial,sans-serif}main,header,footer{width:min(1160px,92%);margin:auto}header,nav,form,.row{display:flex;align-items:center;justify-content:space-between;gap:9px}header{padding:24px 0;border-bottom:1px solid #cccac2}strong{font-size:23px;letter-spacing:-1px;display:flex;align-items:center;gap:10px}svg{width:36px;transform:rotate(-11deg)}button,input,a{font:inherit;color:inherit}button,a,input{border-radius:9px;padding:11px 15px;background:white;border:1px solid #d9d8d2;font-size:14px;font-weight:bold}button,a{cursor:pointer;text-decoration:none}button:hover,a:hover{border-color:#e4432b;color:#bc311e}input{width:104px}.dark,.active{background:#20201f;color:white;border-color:#20201f}.dark:hover,.active:hover{background:#444;color:white}h1{font:normal clamp(40px,6vw,74px)/1 Georgia;letter-spacing:-.055em;margin:0}nav{margin:45px 0 25px}nav button{font-size:24px;padding:6px 16px}button:disabled{opacity:.3;cursor:default}#days{display:flex;overflow:auto;gap:6px;padding-bottom:12px;scrollbar-width:thin}#days button{flex:1;padding:10px;min-width:63px;font-size:19px}small,summary,em{font: bold 11px/1.5 monospace;letter-spacing:1px;text-transform:uppercase;display:block;font-style:normal}small{margin-bottom:5px}.active{background:#ce3924;border-color:#ce3924}#tools{margin:20px 0 16px;flex-wrap:wrap}#search{width:min(220px,55%);font-weight:400}#grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,340px),1fr));gap:16px}article{border:1px solid #deddd7;border-radius:15px;padding:13px;display:flex;gap:16px;background:white;min-width:0}img{width:36%;aspect-ratio:2/3;object-fit:cover;align-self:start;border-radius:7px;background:#eeeae1}section{display:flex;flex-direction:column;align-items:start;padding:5px 0;min-width:0}em{color:#b8301d}h2{font-size:21px;letter-spacing:-.7px;margin:9px 0 5px;overflow-wrap:anywhere}p,footer{font-size:14px;line-height:1.5;color:#605e59;margin:0 0 12px}section button{margin-top:auto;border:none;padding:8px 0 3px}footer{margin:35px auto}footer a{padding:0;background:none;border:none;text-decoration:underline}dialog{width:min(440px,94%);border:none;border-radius:18px;padding:25px}dialog::backdrop{background:#151414aa}dialog a{display:inline-block;margin:4px 4px 0 0}dialog h2{font-size:30px}#info p{font-size:16px}@media(max-width:620px){header{align-items:start;flex-direction:column;gap:18px}form{width:100%}form input{flex:1;min-width:0}nav{margin:28px 0 15px}nav button{padding:4px 10px}h1{font-size:36px}article{gap:12px}h2{font-size:19px}}
+
+.switch{margin-bottom:16px}.switch small{text-align:right}
+#area{font-size:14px;color:#685c55;margin-top:12px}
+#grid.month{grid-template-columns:repeat(7,minmax(0,1fr));gap:1px;background:#dddcd6;border:1px solid #dddcd6;border-radius:13px;overflow:hidden}
+.month>small{text-align:center;background:#242321;color:white;margin:0;padding:10px 0}
+.day{min-height:96px;background:white;padding:7px;font-size:14px;font-weight:bold}
+.day.today{box-shadow:inset 0 0 0 2px #ce3924;color:#bc311e;background:#fff5ee}
+.posters{display:grid;grid-template-columns:repeat(auto-fit,minmax(40px,1fr));gap:4px;margin-top:6px;max-height:220px;overflow:auto;scrollbar-width:thin}
+.poster{border:none;padding:0;max-width:75px;overflow:hidden;font-size:11px;overflow-wrap:anywhere;border-radius:5px;align-self:start}
+.poster img{width:100%;display:block}
+.poster:hover,.poster:focus-visible{outline:3px solid #ce3924;outline-offset:-3px;filter:brightness(.8)}
+.panel{background:#f7f6f1;padding:14px;margin:18px 0;border-radius:14px}
+.panel form{margin:10px 0}.panel input{flex:1;min-width:0}.panel select{font:inherit;width:100%;padding:9px;border-radius:6px;margin-bottom:6px}
+.slot{display:inline-block;font-size:14px;background:white;border:1px solid #dddcd6;border-radius:6px;padding:7px;margin:0 4px 5px 0;text-align:center}
+.slot small{margin:2px 0 0;font-size:9px}
+hr{border:none;border-top:1px solid #dddcd6;margin:12px 0}
+dialog{max-height:88dvh}dialog>.row{position:sticky;top:-25px;background:white;padding:6px 0}
+#days[hidden]{display:none}
+@media(max-width:750px){.day{min-height:72px;padding:3px;font-size:12px}.posters{grid-template-columns:1fr;max-height:185px}.switch small{max-width:120px}.switch button{padding:10px}dialog{padding:16px}.panel{padding:10px}.panel button{padding:10px}dialog>.row{top:-16px}}
 </style>
 <header><strong><svg viewBox="0 0 40 30" aria-hidden="true"><path fill="#d83d26" d="M0 2H40V11Q32 15 40 19V28H0V19Q8 15 0 11Z"/><path stroke="white" stroke-width="2" stroke-dasharray="3 3" d="M28 3V28"/><path fill="white" d="M12 9L22 15L12 21Z"/></svg>Opening Soon</strong>
-<form id="near" target="_blank" rel="noopener"><input id="zip" aria-label="US ZIP code" placeholder="ZIP code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric"><button class="dark">Nearby theaters ↗</button></form></header>
-<main><nav><h1 id="month"></h1><div class="row"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></nav>
-<div id="days" aria-label="Release dates"></div>
+<form id="near" ><input id="zip" aria-label="US ZIP code" placeholder="ZIP code" required pattern="[0-9]{5}" maxlength="5" inputmode="numeric"><button class="dark">Set ZIP</button></form></header>
+<main><div id="area" role="status"></div><nav><h1 id="month"></h1><div class="row"><button id="prev" aria-label="Previous month">‹</button><button id="next" aria-label="Next month">›</button></div></nav>
+<div class="row switch"><div><button id="calendar">Calendar</button> <button id="list">List</button></div><small>Pick a poster for showtimes</small></div><div id="days" aria-label="Release dates"></div>
 <div class="row" id="tools"><summary id="count" aria-live="polite"></summary><input type="search" id="search" placeholder="Search this month" aria-label="Search this month"></div>
 <div id="grid">Loading releases…</div></main>
-<footer>US theatrical dates via <a href="https://www.boxofficemojo.com/calendar/">Box Office Mojo</a> · <span id="stamp"></span> · Dates may change. Nearby theaters opens Fandango with your ZIP code.</footer>
+<footer>US theatrical dates via <a href="https://www.boxofficemojo.com/calendar/">Box Office Mojo</a> · <span id="stamp"></span> · Dates may change. Showtimes cover Alamo Drafthouse only. ZIP lookup by Zippopotam.us.</footer>
 <dialog><div class="row"><em>Movie details</em><button aria-label="Close" onclick="this.closest('dialog').close()">✕</button></div><div id="info"></div></dialog>
 <script type="module">
 const $=id=>document.getElementById(id)
 const make=(tag,text,cls='')=>Object.assign(document.createElement(tag),{textContent:text,className:cls})
 const fmt=(d,opts)=>new Date(d+'T12:00').toLocaleDateString('en-US',opts)
 const today=new Date().toLocaleDateString('sv-SE')
-$('near').onsubmit=()=>{$('near').action='https://www.fandango.com/'+$('zip').value+'_movietimes'}
+import {screenings} from './shows.js'
+function calendar(key,films){
+ const grid=$('grid')
+ for(const day of ['Sun','Mon','Tue','Wed','Thu','Fri','Sat'])grid.append(make('small',day))
+ const first=new Date(key+'-01T12:00')
+ const last=new Date(first.getFullYear(),first.getMonth()+1,0).getDate()
+ for(let x=0;x<first.getDay();x++)grid.append(make('div',''))
+ for(let n=1;n<=last;n++){
+  const date=key+'-'+String(n).padStart(2,'0')
+  const day=make('div',n,'day'+(date===today?' today':''))
+  const posters=make('div','','posters')
+  const openings=films.filter(f=>f.date===date)
+  if(openings.length>1)day.append(make('span',' · '+openings.length))
+  for(const f of openings){
+   const button=make('button','','poster'),img=make('img','')
+   button.title=f.title
+   button.setAttribute('aria-label',f.title+' — '+date+' showtimes')
+   button.onclick=()=>details(f)
+   img.alt=f.title
+   img.onerror=()=>button.textContent=f.title
+   if(f.poster){img.src=f.poster;button.append(img)}else button.textContent=f.title
+   posters.append(button)
+  }
+  day.append(posters)
+  grid.append(day)
+ }
+}
 function details(f){
  const box=$('info')
  box.replaceChildren(make('h2',f.title))
+ screenings(f,box)
  for(const [label,value] of Object.entries({'In theaters':fmt(f.date,{dateStyle:'full'}),'Release':f.scale,'Genre':f.genres,'Runtime':f.runtime,'Cast':f.cast,'Distributor':f.studio})){
  if(value)box.append(make('small',label),make('p',value))
  }
  const link=(text,url)=>box.append(Object.assign(make('a',text+' ↗'),{href:url,target:'_blank',rel:'noopener noreferrer'}))
  if(f.imdb)link('IMDb','https://www.imdb.com/title/'+f.imdb+'/')
  link('Trailers','https://www.youtube.com/results?search_query='+encodeURIComponent(f.title+' '+f.date.slice(0,4)+' official trailer'))
- const zip=$('zip').value
- link('Find showtimes','https://www.google.com/search?q='+encodeURIComponent(f.title+' movie showtimes '+($('zip').validity.valid?'near '+zip:'near me')))
- document.querySelector('dialog').showModal()
+
+ document.querySelector('dialog').showModal();document.querySelector('dialog').scrollTop=0
 }
 async function start(){
  const data=await (await fetch('releases.json')).json(), keys=Object.keys(data)
  let i=Math.max(0,keys.indexOf(today.slice(0,7))),filter='up'
+ let monthView=true
+ for(const id of ['calendar','list'])$(id).onclick=()=>{monthView=id==='calendar';render()}
  function render(){
+ for(const id of ['calendar','list']){
+  const selected=(id==='calendar')===monthView
+  $(id).classList.toggle('dark',selected)
+  $(id).setAttribute('aria-pressed',selected)
+ }
+ $('grid').classList.toggle('month',monthView)
+ $('days').hidden=monthView
  const key=keys[i],{films,updated}=data[key]
  $('month').textContent=fmt(key+'-01',{month:'long',year:'numeric'})
  $('stamp').textContent='Updated '+fmt(updated,{dateStyle:'medium'})
@@ -53,13 +107,14 @@ async function start(){
  b.onclick=()=>{filter=d;render();$('days').querySelector('.active').focus({preventScroll:true})}
  $('days').append(b)
  }
- const list=films.filter(f=>(filter==='all'||(filter==='up'?f.date>=today:f.date===filter))&&[f.title,f.cast,f.genres].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))
+ const list=films.filter(f=>(monthView||filter==='all'||(filter==='up'?f.date>=today:f.date===filter))&&[f.title,f.cast,f.genres].join(' ').toLowerCase().includes($('search').value.trim().toLowerCase()))
  $('count').textContent=list.length+' US release'+(list.length===1?'':'s')
  $('grid').replaceChildren()
+ if(monthView)return calendar(key,list)
  if(!list.length)$('grid').append(make('p','No matches. Try another date or search.'))
  for(const f of list){
- const card=make('article',''),img=make('img',''),s=make('section',''),button=make('button','Details →')
- img.alt=''
+ const card=make('article',''),img=make('img',''),s=make('section',''),button=make('button','Showtimes →')
+ img.alt='';img.onclick=()=>details(f);img.style.cursor='pointer'
  img.onerror=()=>img.remove()
  if(f.poster){img.src=f.poster;card.append(img)}
  button.onclick=()=>details(f)
@@ -75,3 +130,5 @@ async function start(){
 }
 start().catch(e=>{$('grid').textContent='Could not load the calendar. Please reload.';console.error(e)})
 </script></html>
+
+
